@@ -1,76 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
-   <head>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FriendDA -- Slightly more than a hearty handshake</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/schola-regular.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- CSS adapted from Alex Payne - who rocks -->
+<!-- Original CSS (2009) adapted from Alex Payne - who rocks -->
+<!-- Type: TeX Gyre Schola, a free Century Schoolbook, the face of US
+     Supreme Court briefs. License: fonts/GUST-FONT-LICENSE.txt -->
 
-    <title>FriendDA -- Slightly more than a hearty handshake</title>
-    
-    <style type="text/css">
-    
-    body{background-color:#fff;color:#333;font-family:"Helvetica Neue",Arial,Verdana,sans-serif;font-size:62.5%;margin:5% 5% 0 5%;}
-    a,a:visited,a:active{color:#CD3700;text-decoration:underline;}
-    a:hover{text-decoration:none;}
-    #header{text-align:center;}
-    #container{clear:both;font-size:3em;margin:auto;}
-    #footer{font-size:1.5em}
-    </style>
-  </head>
+<style>
+@font-face { font-family: "Schola Web"; src: url("/fonts/schola-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schola Web"; src: url("/fonts/schola-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Schola Web"; src: url("/fonts/schola-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #ffffff;
+  --ink: #262626;
+  --muted: #6b6b6b;
+  --accent: #cd3700;
+  --line: #262626;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1a1a1a;
+    --ink: #e6e3de;
+    --muted: #a09d98;
+    --accent: #ff7a45;
+    --line: #8a8782;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Schola Web", "Century Schoolbook", "New Century Schoolbook", Georgia, serif;
+  font-size: clamp(1.0625rem, 0.9rem + 0.65vw, 1.3125rem);
+  line-height: 1.6;
+  font-kerning: normal;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 34em;
+  padding: clamp(2.5rem, 8vw, 6rem) 1.25rem 3rem;
+}
+
+a { color: var(--accent); text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+a:hover { text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+header { text-align: center; margin-bottom: 2.75em; }
+h1 {
+  font-size: clamp(3rem, 1.5rem + 6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.handshake {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0.6em 0 0;
+}
+
+p, li { text-wrap: pretty; hyphens: manual; }
+p { margin: 0 0 1em; }
+
+/* Contract convention: the opening words and WHEREAS in small capitals. */
+.opening, .whereas {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+}
+.whereas { font-weight: 700; }
+
+/* Fill-in blanks: the underscores stay in the text (copy and paste keeps
+   them), drawn as a ruled line to write on. */
+.blank {
+  color: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 1em;
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  margin: 2em 0 0.35em;
+}
+
+ol { margin: 0 0 1.25em; padding-left: 1.75em; }
+li { margin-bottom: 0.3em; padding-left: 0.25em; }
+li::marker { color: var(--muted); }
+
+footer {
+  margin-top: 3.5em;
+  font-size: 0.8em;
+  font-variant-numeric: oldstyle-nums;
+  color: var(--muted);
+}
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.75em;
+}
+
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #444; --accent: #000; --line: #000; }
+  @page { margin: 0.6in 0.75in; }
+  html { font-size: 10.5pt; line-height: 1.4; }
+  body { max-width: none; padding: 0; }
+  header { margin-bottom: 1.5em; }
+  h1 { font-size: 30pt; }
+  h2 { margin-top: 1.2em; break-after: avoid; }
+  ol, li { break-inside: avoid; }
+  footer { margin-top: 1.25em; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
 
 <body>
 
-<div id="container">
-    
-<p id="header"><u>FriendDA</u></p>
-<p>This agreement is entered into this ___ day of ___ 20__ by and between _____________ (hereinafter "The Advisor") and _____________ (hereinafter "The Keeper of the Idea" or "I") regarding information The Keeper of The Idea is choosing to share with The Advisor (hereinafter "The Idea").</p>
+<header>
+  <h1>FriendDA</h1>
+  <p class="handshake">Slightly more than a hearty handshake</p>
+</header>
 
-<p><strong>WHEREAS</strong> I possess a bright idea that I am choosing to disclose to you, The Advisor, with the mutual understanding that you are my friend and that you will not screw me.</p>
+<main>
+
+<p><span class="opening">This agreement</span> is entered into this <span class="blank">____</span> day of <span class="blank">__________</span> 20<span class="blank">___</span> by and between <span class="blank">_________________</span> (hereinafter &ldquo;The Advisor&rdquo;) and <span class="blank">_________________</span> (hereinafter &ldquo;The Keeper of the Idea&rdquo; or &ldquo;I&rdquo;) regarding information The Keeper of The Idea is choosing to share with The Advisor (hereinafter &ldquo;The Idea&rdquo;).</p>
+
+<p><span class="whereas">WHEREAS</span> I possess a bright idea that I am choosing to disclose to you, The Advisor, with the mutual understanding that you are my friend and that you will not screw me.</p>
 
 <p>Manners of screwing include, but are not limited to:</p>
 
 <ol>
-    <li>Adapting some or all of The Idea for your own purposes unless I say you can.</li>
-    <li>Choosing to share some or all of The Idea with those who are not bound to this agreement.</li>
-    <li>Failing to do your best to protect The Idea.</li>
+  <li>Adapting some or all of The Idea for your own purposes unless I say you can.</li>
+  <li>Choosing to share some or all of The Idea with those who are not bound to this agreement.</li>
+  <li>Failing to do your best to protect The Idea.</li>
 </ol>
-<p>This is a "warm blanket" agreement with which, by requesting your agreement to it, I am helping myself sleep at night by placing a small amount of formality on the sharing of The Idea. I believe The Idea will only improve as a result of having solicited your honest and clear feedback.</p>
 
-<strong>Term</strong>
+<p>This is a &ldquo;warm blanket&rdquo; agreement with which, by requesting your agreement to it, I am helping myself sleep at night by placing a small amount of formality on the sharing of The Idea. I believe The Idea will only improve as a result of having solicited your honest and clear feedback.</p>
+
+<h2>Term</h2>
 
 <p>The term of this agreement shall continue until I or someone I authorize makes The Idea public.</p>
 
-<strong>Breach</strong>
+<h2>Breach</h2>
 
 <p>This agreement may possibly have some amount of legal binding. However, it is likely that upon breach or violation of the agreement, I will do no more than any of the following:</p>
 
 <ol>
-    <li>Curse you under my breath. </li>
-    <li>Publicly disclose the manner of your screw-i-tude.</li>
-    <li>Write about your transgressions in ALL CAPS. </li>
-    <li>No longer consider you a person with whom I can share my ideas.</li>
+  <li>Curse you under my breath.</li>
+  <li>Publicly disclose the manner of your screw-i-tude.</li>
+  <li>Write about your transgressions in ALL CAPS.</li>
+  <li>No longer consider you a person with whom I can share my ideas.</li>
 </ol>
 
-<strong>Sharing</strong>
+<h2>Sharing</h2>
 
 <p>Sharing of some or all of The Idea with third parties may occur provided that you have cleared this with me and the third parties agree to the principles of the FriendDA.</p>
 
-<strong>Termination</strong>
+<h2>Termination</h2>
 
-<p>Termination of this FriendDA can be executed by either party, but don't be a douche.</p>
+<p>Termination of this FriendDA can be executed by either party, but don&rsquo;t be a douche.</p>
 
-<p>You are acknowledging and agreeing to this disclosure by reading it. If you find any part of this agreement uncomfortable or confusing, don't sweat it. We'll talk about something else.</p>
+<p>You are acknowledging and agreeing to this disclosure by reading it. If you find any part of this agreement uncomfortable or confusing, don&rsquo;t sweat it. We&rsquo;ll talk about something else.</p>
 
-</div>
+</main>
 
-<div id="footer" dir="rtl">
-<ul>
+<footer>
+  <ul>
     <li>Contribute to the <a href="https://github.com/rands/friendda">Concept</a></li>
     <li>Read the <a href="https://randsinrepose.com/archives/friendda/">Intent</a></li>
-    <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">cc) 2009)</a></li>
-</ul>
-</div>
+    <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(cc) 2009</a></li>
+  </ul>
+</footer>
 
-    </body>
+</body>
 </html>
